@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon Ball - A Saga de Son Goku</title>
+    <style>
+        /* Variables based on iconic Dragon Ball colors */
+        :root {
+            --db-orange: #ff6600;
+            --db-orange-dark: #cc5200;
+            --db-blue: #0f4c81;
+            --db-blue-dark: #0a192f;
+            --db-gold: #ffcc00;
+            --db-red: #d32f2f;
+            --bg-dark: #121624;
+            --card-bg: #1e2640;
+            --text-light: #f4f4f9;
+            --text-muted: #a0aec0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Header / Banner */
+        header {
+            background: linear-gradient(135deg, var(--db-orange-dark), var(--db-orange), var(--db-gold));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            box-shadow: 0 4px 20px rgba(255, 102, 0, 0.4);
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0px var(--db-blue-dark), -2px -2px 0px var(--db-red);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Symbol Badge */
+        .kanji-badge {
+            width: 70px;
+            height: 70px;
+            background-color: var(--db-orange);
+            border: 4px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: black;
+            margin: -35px auto 20px auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* Story Section Cards */
+        .story-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            border-left: 6px solid var(--db-orange);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 102, 0, 0.2);
+        }
+
+        @media (min-width: 768px) {
+            .story-card {
+                flex-direction: row;
+            }
+            .story-card:nth-child(even) {
+                flex-direction: row-reverse;
+            }
+        }
+
+        .story-img {
+            flex: 1;
+            min-height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .story-content {
+            flex: 1.2;
+            padding: 30px;
+        }
+
+        .story-content h2 {
+            color: var(--db-gold);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--db-blue);
+            padding-bottom: 8px;
+        }
+
+        .story-content p {
+            margin-bottom: 15px;
+            color: #d1d5db;
+        }
+
+        /* Dragon Balls Display Grid */
+        .dragon-balls-section {
+            text-align: center;
+            margin: 60px 0;
+            padding: 30px;
+            background: radial-gradient(circle, var(--db-blue-dark), var(--bg-dark));
+            border-radius: 15px;
+            border: 2px solid var(--db-gold);
+        }
+
+        .dragon-balls-section h2 {
+            color: var(--db-gold);
+            margin-bottom: 20px;
+        }
+
+        .balls-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .ball {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle at 35% 35%, #ffe600, #ff8c00);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--db-red);
+            font-size: 1.2rem;
+            box-shadow: 0 0 15px rgba(255, 183, 3, 0.6);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .ball:hover {
+            transform: scale(1.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--db-blue-dark);
+            border-top: 4px solid var(--db-orange);
+            text-align: center;
+            padding: 25px 15px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--db-gold);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Dragon Ball</h1>
+        <p>A Lendária Jornada de Son Goku</p>
+    </header>
+
+    <div class="kanji-badge">悟</div>
+
+    <div class="container">
+        <p class="intro">
+            Acompanhe a trajetória do pequeno garoto com rabo de macaco que se tornou o maior protetor do universo. Uma história de amizade, superação e artes marciais.
+        </p>
+
+        <article class="story-card">
+            <div class="story-img" style="background-image: url('https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=800&auto=format&fit=crop');"></div>
+            <div class="story-content">
+                <h2>1. O Encontro Inesperado</h2>
+                <p>
+                    A história começa nas montanhas isoladas da Montanha Paozu, onde o jovem <strong>Son Goku</strong> vive sozinho após a morte de seu avô, Son Gohan. Certo dia, ele conhece <strong>Bulma</strong>, uma garota genial da cidade.
+                </p>
+                <p>
+                    Bulma revela a lenda das <strong>7 Esferas do Dragão</strong>: artefatos mágicos que, quando reunidos, invocam o dragão sagrado Shenlong para realizar qualquer desejo. Encantados pela aventura, os dois partem juntos em uma viagem pelo mundo.
+                </p>
+            </div>
+        </article>
+
+        <article class="story-card">
+            <div class="story-img" style="background-image: url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop');"></div>
+            <div class="story-content">
+                <h2>2. Treinamento e Amizades</h2>
+                <p>
+                    Durante a busca, Goku conhece o lendário mestre de artes marciais, <strong>Mestre Kame</strong> (Kame Sen'nin), e ganha um rival e melhor amigo: <strong>Kuririn</strong>.
+                </p>
+                <p>
+                    Sob o severo e inusitado treinamento do Mestre Kame, os garotos aprendem os valores fundamentais do combate e desenvolvem técnicas icônicas como o lendário <strong>Kamehameha</strong>, testando suas habilidades nos Grandes Torneios de Artes Marciais (Tenkaichi Budokai).
+                </p>
+            </div>
+        </article>
+
+        <section class="dragon-balls-section">
+            <h2>As 7 Esferas do Dragão</h2>
+            <div class="balls-grid">
+                <div class="ball">★</div>
+                <div class="ball">★★</div>
+                <div class="ball">★★★</div>
+                <div class="ball">★★★★</div>
+                <div class="ball">★★★★★</div>
+                <div class="ball">★★★★★★</div>
+                <div class="ball">★★★★★★★</div>
+            </div>
+        </section>
+
+        <article class="story-card">
+            <div class="story-img" style="background-image: url('https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=800&auto=format&fit=crop');"></div>
+            <div class="story-content">
+                <h2>3. O Rei Piccolo e o Destino da Terra</h2>
+                <p>
+                    A paz do mundo é ameaçada quando o antigo mal encarnado, <strong>King Piccolo</strong>, é libertado de seu aprisionamento. Goku enfrenta batalhas devastadoras, perdendo amigos queridos no processo.
+                </p>
+                <p>
+                    Superando todos os seus limites, Goku consegue derrotar a ameaça terrível. Anos mais tarde, ele enfrenta o filho do vilão, <strong>Piccolo Junior</strong>, na final do torneio, consolidando-se definitivamente como o homem mais forte da Terra.
+                </p>
+            </div>
+        </article>
+
+        <article class="story-card">
+            <div class="story-img" style="background-image: url('https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=800&auto=format&fit=crop');"></div>
+            <div class="story-content">
+                <h2>4. A Era Z e a Lenda Saiyajin</h2>
+                <p>
+                    Já adulto e casado com Chichi (pai do pequeno Gohan), Goku descobre sua verdadeira origem: ele pertence à raça guerreira extraterrestre dos <strong>Saiyajins</strong>.
+                </p>
+                <p>
+                    A revelação traz ameaças cósmicas sem precedentes: a chegada de Raditz, a batalha contra o Príncipe guerreiro <strong>Vegeta</strong>, e a lendária batalha no planeta Namekusei contra o imperador do mal, <strong>Freeza</strong>, onde Goku desperta a lendária transformação de <strong>Super Saiyajin</strong>.
+                </p>
+            </div>
+        </article>
+    </div>
+
+    <footer>
+        <p>Desenvolvido para fãs de <span>Dragon Ball</span> | "O céu e as estrelas vêm ao meu favor..."</p>
+    </footer>
+
+</body>
+</html>
